@@ -115,7 +115,25 @@ public class Othello {
         return board.toString();
 	}
 
-	/**
+    public Othello copy() {
+        // create a new game
+        Othello clone = new Othello();
+
+        // copy the board using OthelloBoard's copy method
+        clone.board = this.board.copy();
+
+        // copy the current player's turn
+        clone.whosTurn = this.whosTurn;
+
+        // copy the number of moves made so far
+        clone.numMoves = this.numMoves;
+
+        // return cloned game
+        return clone;
+    }
+
+
+    /**
 	 * run this to test the current class. We play a completely random game. DO NOT
 	 * MODIFY THIS!! See the assignment page for sample outputs from this.
 	 * 

@@ -6,23 +6,57 @@ package ca.utoronto.utm.assignment1.othello;
  * getMove() returns the first move which maximizes the number of
  * tokens owned by this player. In case of a tie, between two moves,
  * (row1,column1) and (row2,column2) the one with the smallest row wins. In case
- * both moves have the same row, then the smaller column wins.
- * 
+ * both moves have the same row, then the smaller column wins.*
  * Example: Say moves (2,7) and (3,1) result in the maximum number of tokens for
- * this player. Then (2,7) is returned since 2 is the smaller row.
- * 
+ * this player. Then (2,7) is returned since 2 is the smaller row.*
  * Example: Say moves (2,7) and (2,4) result in the maximum number of tokens for
  * this player. Then (2,4) is returned, since the rows are tied, but (2,4) has
- * the smaller column.
- * 
- * See the examples supplied in the assignment handout.
- * 
+ * the smaller column.*
+ * See the examples supplied in the assignment handout.*
  * @author arnold
  *
  */
 
 public class PlayerGreedy {
-	public Move getMove() {
-		return null;
-	}
+    private Othello othello;
+    private char player;
+
+    //constructor for PlayerGreedy (fill javadoc!!)
+    public PlayerGreedy(Othello othello, char player) {
+        this.othello = othello;
+        this.player = player;
+    }
+
+    public Move getMove() {
+        Move idealMove = null; // stores best move found
+        int highScore = -1; // tracks highest token count acheived
+
+        // check every cell for a valid move
+        for (int row = 0; row < Othello.DIMENSION; row++) {
+            for (int col = 0; col < Othello.DIMENSION; col++) {
+                // creates a copy of the game to try possible moves
+                Othello copyGame = othello.copy();
+                // makes curr move at (row, col)
+                if (copyGame.move(row, col)) {
+                    int score = copyGame.getCount(player);
+
+                    // if curr move gets better score, update idealMove
+                    if (score > highScore) {
+                        highScore = score;
+                        idealMove = new Move(row, col);
+                    }
+                    //score ties with current best
+                    else if (score == highScore && idealMove != null) {
+                        // choose move with smaller row
+                        if (row < idealMove.getRow() ||
+                                // if rows equal, choose smaller column
+                                (row == idealMove.getRow() && col < idealMove.getCol())) {
+                            idealMove = new Move(row, col);
+                        }
+                    }
+                }
+            }
+        }
+        return idealMove;
+    }
 }

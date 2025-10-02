@@ -377,7 +377,23 @@ public class OthelloBoard {
 		return count;
 	}
 
-	/**
+    public OthelloBoard copy() {
+        // clone new board with the same dimension
+        OthelloBoard clone = new OthelloBoard(this.dim);
+
+        // copy each cell from the current game board to clone
+        for (int row = 0; row < dim; row++) {
+            for (int col = 0; col < dim; col++) {
+                clone.board[row][col] = this.board[row][col]; // copy token at (row, col)
+            }
+        }
+
+        // return the edited clone
+        return clone;
+    }
+
+
+    /**
 	 * @return a string representation of this, just the play area, with no
 	 *         additional information. DO NOT MODIFY THIS!!
 	 */
