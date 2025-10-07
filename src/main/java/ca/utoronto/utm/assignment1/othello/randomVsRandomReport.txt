@@ -1,21 +1,56 @@
 RandomVSRandom Report
 
 1) What is your conclusion, does the first or
-second player have some advantage, at least for a random strategy? 
+second player have some advantage, at least for a random strategy?
+
+Based on the experimental results (P1 wins=0.5005, P2 wins=0.4995),
+neither player has a significant advantage when both play randomly.
+The win probabilities are equal at approx. 50% each,
+this suggests that going first or second doesn't provide an advantage when both players use random strategies.
+Also, the difference between the two value is so small that it can be associated with random chance.
 
 2) Watch https://www.youtube.com/watch?v=Iq9DzN6mvYA
 
 3) Briefly write your thoughts on the above video below:
+The video explains that the null hypothesis (H0) means there’s no real effect or advantage.
+It shows that you need strong evidence to reject H0, and small differences might just happen by random chance.
+The video also shows that small samples can give misleading results, but larger samples can give more reliable answers.
+Overall, it showcases you need to run as many trials to tell the difference between luck and a real effect.
 
-4) H0 is 
 
-5) Ha is 
+4) H0 is
+
+the first player and second player have equal probability of winning
+
+5) Ha is
+
+The first player and second player do not have equal probability of winning
 
 6) Choose one of the following and delete the other:
-   My experimental results support H0, so they do not support Ha
-   My experimental results do not support H0, so they support Ha
+
+My experimental results support H0, so they do not support Ha
 
 7) As in the video, use either math or code (add a Java Class) to argue for or against H0
 
-References: 
+Setting variables:
+Sample size: n = 10000 games
+Observed P1 wins: x = 5005
+Sample proportion: p* = 5005/10000 = 0.5005
+
+Calculating Test Statistics:
+z = (p* - po) / sqrt(po(1-po)/n)
+z = (0.5005 - 0.5) / sqrt(0.5 x 0.5/10000)
+z = 0.0005 / sqrt(0.25/10000)
+z = 0.0005 / sqrt(0.000025)
+z = 0.0005 / 0.005
+z = 0.1
+
+Finding p-value:
+For z = 0.1, two-tailed p-value = 0.920
+
+Comparing to significance level:
+Using a = 0.05, critical value = 1.96.
+Since |z| = 0.1 < 1.96 and p-value = 0.920 > 0.05, fail to reject Ho.
+
+References:
 https://www.thoughtco.com/null-hypothesis-vs-alternative-hypothesis-3126413
