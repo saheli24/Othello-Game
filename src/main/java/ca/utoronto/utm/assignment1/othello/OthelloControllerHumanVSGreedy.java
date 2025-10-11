@@ -2,41 +2,36 @@ package ca.utoronto.utm.assignment1.othello;
 
 /**
  * This controller uses the Model classes to allow the Human player P1 to play
- * the computer P2. The computer, P2 uses a greedy strategy.
+ * the computer P2. The computer, P2 uses a greedy strategy. This class extends
+ * OthelloControllerHumanVSHuman and reuses its reporting and game loop structure.
  *
  * @author arnold
  *
  */
-public class OthelloControllerHumanVSGreedy {
+public class OthelloControllerHumanVSGreedy extends OthelloControllerHumanVSHuman {
 
-    /**
-     * Run main to play a Human (P1) against the computer P2.
-     * The computer uses a greedy strategy, that is, it picks the first
-     * move which maximizes its number of token on the board.
-     * The output should be almost identical to that of OthelloControllerHumanVSHuman.
-     * @param args
-     */
-
-    protected Othello othello;
-    PlayerHuman player1;
     PlayerGreedy player2;
 
     /**
-     * constructs a new OthelloController with a new Othello game, ready to play
-     * with one human user against a greedy player at the console.
+     * Constructs a new controller for PlayerHuman and PlayerGreedy othello game.
+     * Initializes a new Othello game and sets up P2 as a PlayerGreedy.
      */
     public OthelloControllerHumanVSGreedy() {
-        this.othello = new Othello();
-        this.player1 = new PlayerHuman(this.othello, OthelloBoard.P1);
+        super();
         this.player2 = new PlayerGreedy(this.othello, OthelloBoard.P2);
     }
 
+    /**
+     * Executes the game loop for human vs greedy computer play.
+     * Alternates turns between P1 and P2, displays the board,
+     * prompts for moves, and applies them until the game is over.
+     */
     public void play() {
         while (!othello.isGameOver()) {
-            this.report(); // diplay curr board
+            this.report();
 
             Move move = null;
-            char whosTurn = othello.getWhosTurn(); //whose turn is it?
+            char whosTurn = othello.getWhosTurn();
 
             // get move from either player
             if (whosTurn == OthelloBoard.P1)
@@ -51,30 +46,14 @@ public class OthelloControllerHumanVSGreedy {
         this.reportFinal();
     }
 
-    //report who made the move
-    private void reportMove(char whosTurn, Move move) {
-        System.out.println(whosTurn + " makes move " + move + "\n");
-    }
 
-    // prints current board state, token counts for both players and whose turn is next
-    private void report() {
-        String s = othello.getBoardString() + OthelloBoard.P1 + ":"
-                + othello.getCount(OthelloBoard.P1) + " "
-                + OthelloBoard.P2 + ":" + othello.getCount(OthelloBoard.P2) + "  "
-                + othello.getWhosTurn() + " moves next";
-        System.out.println(s);
-    }
-
-    // prints the final board state, token counts, and the winner
-    private void reportFinal() {
-        String s = othello.getBoardString() + OthelloBoard.P1 + ":"
-                + othello.getCount(OthelloBoard.P1) + " "
-                + OthelloBoard.P2 + ":" + othello.getCount(OthelloBoard.P2)
-                + "  " + othello.getWinner() + " won\n";
-        System.out.println(s);
-    }
-
-    // start game
+    /**
+     * Run main to play a Human (P1) against the computer P2.
+     * The computer uses a greedy strategy, that is, it picks the first
+     * move which maximizes its number of token on the board.
+     * The output should be almost identical to that of OthelloControllerHumanVSHuman.
+     * @param args
+     */
     public static void main(String[] args) {
         OthelloControllerHumanVSGreedy oc = new OthelloControllerHumanVSGreedy();
         oc.play();

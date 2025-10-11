@@ -23,6 +23,11 @@ public class OthelloControllerHumanVSHuman {
 		this.player2 = new PlayerHuman(this.othello, OthelloBoard.P2);
 	}
 
+    /**
+     * Executes the game loop for two PlayerHuman's (human users).
+     * Alternates turns between P1 and P2, displays the board,
+     * prompts for moves, and applies them until the game is over.
+     */
 	public void play() {
 		
 		while (!othello.isGameOver()) {
@@ -42,11 +47,21 @@ public class OthelloControllerHumanVSHuman {
 		this.reportFinal();
 	}
 
-	private void reportMove(char whosTurn, Move move) {
+    /**
+     * String representation of the move made by the current player.
+     *
+     * @param whosTurn the player making the move (P1 or P2)
+     * @param move the move made by the player
+     */
+	protected void reportMove(char whosTurn, Move move) {
 		System.out.println(whosTurn + " makes move " + move + "\n");
 	}
 
-	private void report() {
+    /**
+     * String representation of the current board state, token counts for each player,
+     * and whose turn is next.
+     */
+	protected void report() {
 		
 		String s = othello.getBoardString() + OthelloBoard.P1 + ":" 
 				+ othello.getCount(OthelloBoard.P1) + " "
@@ -55,7 +70,10 @@ public class OthelloControllerHumanVSHuman {
 		System.out.println(s);
 	}
 
-	private void reportFinal() {
+    /**
+     * String representation of the final board state, token counts, and the winner.
+     */
+	protected void reportFinal() {
 		
 		String s = othello.getBoardString() + OthelloBoard.P1 + ":" 
 				+ othello.getCount(OthelloBoard.P1) + " "

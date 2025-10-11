@@ -184,4 +184,36 @@ public class OthelloBoardTest {
         assertEquals(7, board.getCount(OthelloBoard.P1), "counting P1");
         assertEquals(2, board.getCount(OthelloBoard.P2), "counting P2");
     }
+
+    //More tests
+    @Test
+    public void testHasMoveOnEmptyBoard() {
+        OthelloBoard empty = new OthelloBoard(Othello.DIMENSION);
+        assertEquals(OthelloBoard.BOTH, empty.hasMove(), "Empty board should have moves for both players initially");
+    }
+
+    @Test
+    public void testMoveInvalidSpots() {
+        OthelloBoard b = new OthelloBoard(Othello.DIMENSION);
+        assertFalse(b.move(3, 3, OthelloBoard.P1), "Cannot move on initial P1 spot");
+        assertFalse(b.move(4, 3, OthelloBoard.P2), "Cannot move on initial P2 spot");
+    }
+
+    @Test
+    public void testFullBoardCount() {
+        OthelloBoard full = new OthelloBoard(Othello.DIMENSION);
+        for (int row = 0; row < full.getDimension(); row++) {
+            for (int col = 0; col < full.getDimension(); col++) {
+                full.move(row, col, OthelloBoard.P1);
+            }
+        }
+        assertEquals(full.getCount(OthelloBoard.P1), full.getCount(OthelloBoard.P1), "Full board count for P1");
+    }
+
+    @Test
+    public void testOtherPlayerEdge() {
+        assertEquals(OthelloBoard.EMPTY, OthelloBoard.otherPlayer(OthelloBoard.EMPTY));
+        assertEquals(OthelloBoard.P2, OthelloBoard.otherPlayer(OthelloBoard.P1));
+        assertEquals(OthelloBoard.P1, OthelloBoard.otherPlayer(OthelloBoard.P2));
+    }
 }

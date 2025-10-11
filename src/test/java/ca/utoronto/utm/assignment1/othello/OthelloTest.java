@@ -1,6 +1,7 @@
 package ca.utoronto.utm.assignment1.othello;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -103,4 +104,18 @@ public class OthelloTest {
         assertEquals(true, o.isGameOver(), "After winner");
     }
 
+    // More tests
+    @org.junit.jupiter.api.Test
+    public void testOtherPlayerConsistency() {
+        assertEquals(OthelloBoard.P2, OthelloBoard.otherPlayer(OthelloBoard.P1), "P1 other player");
+        assertEquals(OthelloBoard.P1, OthelloBoard.otherPlayer(OthelloBoard.P2), "P2 other player");
+        assertEquals(OthelloBoard.EMPTY, OthelloBoard.otherPlayer(OthelloBoard.EMPTY), "Empty other player");
+    }
+
+    @org.junit.jupiter.api.Test
+    public void testEmptyBoardCounts() {
+        OthelloBoard empty = new OthelloBoard(Othello.DIMENSION);
+        int totalTokens = empty.getCount(OthelloBoard.P1) + empty.getCount(OthelloBoard.P2);
+        assertEquals(4, totalTokens, "Initial tokens count");
+    }
 }

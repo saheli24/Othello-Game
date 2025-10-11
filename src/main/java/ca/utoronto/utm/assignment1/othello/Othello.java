@@ -31,7 +31,7 @@ public class Othello {
 	public char getWhosTurn() {
         // if no player can move
         if (board.hasMove() == OthelloBoard.EMPTY) {
-            return ' '; // No player can move
+            return ' ';
         }
         return whosTurn;
 	}
@@ -48,13 +48,10 @@ public class Othello {
 	public boolean move(int row, int col) {
         boolean moveMade = board.move(row, col, whosTurn); // trying to make move
 
-        // move count
         if (moveMade) {
             numMoves++;
-
-
-            char nextPlayer = OthelloBoard.otherPlayer(whosTurn); //opponent
-            char moveStatus = board.hasMove(); // who has valid moves
+            char nextPlayer = OthelloBoard.otherPlayer(whosTurn);
+            char moveStatus = board.hasMove();
 
             // if opponent or both can move next, switch turn
             if (moveStatus == nextPlayer || moveStatus == OthelloBoard.BOTH) {
@@ -63,7 +60,6 @@ public class Othello {
             // move was successful
             return true;
         }
-        // move failed
         return false;
 	}
 
@@ -95,7 +91,7 @@ public class Othello {
         } else if (p2Count > p1Count) {
             return OthelloBoard.P2;
         } else {
-            return 'X'; // Tie
+            return OthelloBoard.EMPTY; // Tie
         }
 	}
 
@@ -115,20 +111,22 @@ public class Othello {
         return board.toString();
 	}
 
-    public Othello copy() {
-        // create a new game
+    /**
+     * Creates and returns a deep copy of the current Othello game.
+     *
+     * The returned Othello object has its own independent OthelloBoard,
+     * player turn, and move count. The board is copied using OthelloBoard.copy(),
+     * so changes to the cloned board do not affect the original board.
+     *  *
+     * @return cloned version of current situation in game.
+     */
+    protected Othello copy() {
         Othello clone = new Othello();
 
         // copy the board using OthelloBoard's copy method
         clone.board = this.board.copy();
-
-        // copy the current player's turn
         clone.whosTurn = this.whosTurn;
-
-        // copy the number of moves made so far
         clone.numMoves = this.numMoves;
-
-        // return cloned game
         return clone;
     }
 

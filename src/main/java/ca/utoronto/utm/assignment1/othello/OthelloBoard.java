@@ -44,11 +44,9 @@ public class OthelloBoard {
 	public static char otherPlayer(char player) {
 		if (player == P1) {
             return P2;
-        }
-        else if (player == P2) {
+        } else if (player == P2) {
             return P1;
-        }
-        else {
+        } else {
             return EMPTY;
         }
 
@@ -64,7 +62,7 @@ public class OthelloBoard {
 		if (!validCoordinate(row,col)) {
             return EMPTY;
         } else {
-            // return the token at the specified position
+            // return the token at the specified position for player
             return board[row][col];
         }
 	}
@@ -77,12 +75,9 @@ public class OthelloBoard {
 	 *         a position on the board.
 	 */
 	private boolean validCoordinate(int row, int col) {
-        // check if row and col are within board bounds
-        if (row >= 0 && row <= this.dim - 1 && col >= 0 && col <= this.dim - 1) {
-            return true;
-        } else {
-            return false;
-        }
+        boolean inBoundRow = row >= 0 && row <= this.dim - 1;
+        boolean inBoundCol = col >= 0 && col <= this.dim - 1;
+        return inBoundRow && inBoundCol;
 	}
 
 	/**
@@ -117,20 +112,24 @@ public class OthelloBoard {
         char opp = otherPlayer(startPlayer); // return other players token
         boolean seenOpp = false; // not seen opponent's token
 
+
         // move one step in given direction
         int newRow = row + drow;
         int newCol = col + dcol;
 
+
         while (validCoordinate(newRow, newCol)) {
-            char curr = board[newRow][newCol];
+            char current = board[newRow][newCol];
+
 
             // case 1: if we hit empty cell, the line is broken
-            if (curr == EMPTY) {
+            if (current == EMPTY) {
                 return EMPTY;
             }
 
+
             // case 2: if we reach starting player's token
-            if (curr == startPlayer) {
+            if (current == startPlayer) {
                 if (seenOpp) {
                     return opp;
                 } else {
@@ -138,19 +137,22 @@ public class OthelloBoard {
                 }
             }
 
+
             // case 3: if we encounter opponent token
-            if (curr == opp) {
+            if (current == opp) {
                 seenOpp = true;
             }
+
 
             newRow += drow;
             newCol += dcol;
         }
         // exit the board without completing valid alternation
         return EMPTY;
-	}
+    }
 
-	/**
+
+    /**
 	 * flip all other player tokens to player, starting at (row,col) in direction
 	 * (drow, dcol). Example: If (drow,dcol)=(0,1) and player==O then XXXO will
 	 * result in a flip to OOOO
@@ -166,12 +168,8 @@ public class OthelloBoard {
 	 *         board is reached before seeing a player token.
 	 */
 	private int flip(int row, int col, int drow, int dcol, char player) {
-        // check if starting cell valid
-        if (!validCoordinate(row, col)) {
-            return -1;
-        }
-        // check if the starting cell empty
-        if (board[row][col] != EMPTY) {
+        // check if starting position is valid or if starting positon not empty
+        if (!validCoordinate(row, col) || board[row][col] != EMPTY) {
             return -1;
         }
         int newRow = row + drow;
@@ -180,7 +178,7 @@ public class OthelloBoard {
 
         while (validCoordinate(newRow, newCol)) {
             // case 1: if we hit empty cell
-            char  curr = board[newRow][newCol];
+            char curr = board[newRow][newCol];
             if (curr == EMPTY) {
                 return -1;
             }
@@ -219,7 +217,7 @@ public class OthelloBoard {
 	 */
     //hasMove() for a direction
 	private char hasMove(int row, int col, int drow, int dcol) {
-        // check cell is within bounds and currently empty
+        // check if starting position is valid or if starting positon empty
         if (!validCoordinate(row, col) || board[row][col] != EMPTY) {
             return EMPTY;
         }
@@ -234,21 +232,19 @@ public class OthelloBoard {
 
         // Restore the original empty state
         board[row][col] = EMPTY;
-        // check if either player has a valid move
+
         boolean p1Valid = p1Result == P2;
         boolean p2Valid = p2Result == P1;
 
-        // if both P1 and P2 have a valid capture here
+
         if (p1Valid && p2Valid) {
             return BOTH;
         }
-        // if only P1 can make a valid capture
         else if (p1Valid) {
             return P1;
         } else if (p2Valid) {
             return P2;
         }
-        // neither player can capture in this direction
         else {
             return EMPTY;
         }
@@ -322,20 +318,13 @@ public class OthelloBoard {
 	 * @return true if player moved successfully at (row,col), false otherwise
 	 */
 	public boolean move(int row, int col, char player) {
-		// HINT: Use some of the above helper methods to get this methods
-		// job done!!
-        //check if move within bounds
-        if (!validCoordinate(row, col)) {
-            return false;
-        }
-        //check if cell is empty
-        if (board[row][col] != EMPTY) {
+        // check if starting position is valid or if starting positon not empty
+        if (!validCoordinate(row, col) || board[row][col] != EMPTY) {
             return false;
         }
 
         int totFlipped = 0;
 
-        // check all 8 directions
         for (int drow = -1; drow <= 1; drow++) {
             for (int dcol = -1; dcol <= 1; dcol++) {
                 // skip the (0,0) direction
@@ -344,7 +333,6 @@ public class OthelloBoard {
                 }
                 // trying to flip tokens in this direction
                 int flipped = flip(row, col, drow, dcol, player);
-                // count flipped tokens and add to total
                 if (flipped > 0) {
                     totFlipped += flipped;
                 }
@@ -353,9 +341,8 @@ public class OthelloBoard {
         // at least one token was flipped, place the player's token
         if (totFlipped > 0) {
             board[row][col] = player;
-            return true; // succesfully moved
+            return true;
         }
-        // no tokens flipped
 		return false;
 	}
 
@@ -377,17 +364,24 @@ public class OthelloBoard {
 		return count;
 	}
 
-    public OthelloBoard copy() {
-        // clone new board with the same dimension
+    /**
+     * Creates and returns a deep copy of the current OthelloBoard.
+     * The returned board has the same dimensions and token positions as the
+     * original board, but modifying the copy will not affect
+     * the original board. This is important when doing moves, undoing moves,
+     * or exploring potential game states without changing the current board.
+     *
+     * @return a new OthelloBoard object with the same state as the current board
+     */
+    protected OthelloBoard copy() {
         OthelloBoard clone = new OthelloBoard(this.dim);
 
         // copy each cell from the current game board to clone
         for (int row = 0; row < dim; row++) {
             for (int col = 0; col < dim; col++) {
-                clone.board[row][col] = this.board[row][col]; // copy token at (row, col)
+                clone.board[row][col] = this.board[row][col];
             }
         }
-
         // return the edited clone
         return clone;
     }

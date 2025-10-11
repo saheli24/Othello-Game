@@ -21,36 +21,41 @@ public class PlayerGreedy {
     private Othello othello;
     private char player;
 
-    //constructor for PlayerGreedy (fill javadoc!!)
+    /**
+     * Constructs a PlayerGreedy for the othello game and given player.
+     *
+     * @param othello the current Othello game
+     * @param player  the character representing this player's side
+     */
     public PlayerGreedy(Othello othello, char player) {
         this.othello = othello;
         this.player = player;
     }
 
+    /**
+     * Returns the move that maximizes the player's token count after the move.
+     * If many moves yield the same max score, the move with the smallest
+     * row is chosen. If rows are equal, the move with the smaller column is chosen.
+     *
+     * @return the best move according to the greedy strategy, or null if no valid moves exist
+     */
     public Move getMove() {
-        Move idealMove = null; // stores best move found
-        int highScore = -1; // tracks highest token count acheived
+        Move idealMove = null;
+        int highScore = -1;
 
-        // check every cell for a valid move
         for (int row = 0; row < Othello.DIMENSION; row++) {
             for (int col = 0; col < Othello.DIMENSION; col++) {
-                // creates a copy of the game to try possible moves
                 Othello copyGame = othello.copy();
-                // makes curr move at (row, col)
+                // uses copy of current othello board and tries all moves to get highest score
                 if (copyGame.move(row, col)) {
                     int score = copyGame.getCount(player);
 
-                    // if curr move gets better score, update idealMove
                     if (score > highScore) {
                         highScore = score;
                         idealMove = new Move(row, col);
-                    }
-                    //score ties with current best
-                    else if (score == highScore && idealMove != null) {
-                        // choose move with smaller row
-                        if (row < idealMove.getRow() ||
-                                // if rows equal, choose smaller column
-                                (row == idealMove.getRow() && col < idealMove.getCol())) {
+                    } else if (score == highScore && idealMove != null) {
+                        if (isBetter(row, col, idealMove)) {
+                            highScore = score;
                             idealMove = new Move(row, col);
                         }
                     }
@@ -58,5 +63,25 @@ public class PlayerGreedy {
             }
         }
         return idealMove;
+    }
+
+    /**
+     * Determines whether the move at (row, col) is better than the current idealMove.
+     * A move is better if it has a smaller row, or if rows are equal, a smaller column.
+     *
+     * @param row the row of the candidate's move
+     * @param col the column of the candidate's move
+     * @param idealMove the current best move
+     * @return true if the candidate's move is better, false otherwise
+     */
+    private boolean isBetter(int row, int col, Move idealMove) {
+
+        if (row < idealMove.getRow()) {
+            return true;
+        } else if (row == idealMove.getRow() && col < idealMove.getCol()) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }

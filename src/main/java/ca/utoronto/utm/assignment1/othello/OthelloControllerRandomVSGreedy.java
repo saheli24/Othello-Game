@@ -9,6 +9,14 @@ package ca.utoronto.utm.assignment1.othello;
  * @author arnold
  *
  */
+
+/**
+ * Simulates 10,000 games of Othello where one players uses a random strategy
+ * and the other player uses a greedy strategy.
+ * This experiment evaluates whether the first player (P1) or second player (P2)
+ * has a statistical advantage when both play. The results are printed as the
+ * probability of each player winning.
+ */
 public class OthelloControllerRandomVSGreedy {
 
     /**
